@@ -43,12 +43,12 @@ public class DomainEventDispatcherTests
     }
 
     [Test]
-    public void DispatchAsync_WithEventWithoutHandlers_DoesNothing()
+    public async Task DispatchAsync_WithEventWithoutHandlers_DoesNothing()
     {
         using var services = new ServiceCollection().BuildServiceProvider();
         var dispatcher = new InProcessDomainEventDispatcher(services);
 
-        Assert.DoesNotThrowAsync(
+        await Assert.DoesNotThrowAsync(
             () => dispatcher.DispatchAsync([new TaskCreatedEvent(Guid.NewGuid(), "Title", Guid.NewGuid())]));
     }
 }
